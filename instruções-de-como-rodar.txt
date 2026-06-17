@@ -1,0 +1,27 @@
+https://dontpad.com/deswebqx
+DES_WEB 29/04/2026
+
+
+
+- AlunoModel.js
+	*matricula (string)
+	*nome
+	*imagem
+- AlunoRepository.js
+	*criar pelo menos 3 alunos em um vetor
+	*implementar o método listarTodos()
+- AlunoService.js
+	*implementar o método listarTodos()
+- AlunoRouter.js
+	*criar uma rota GET para listar todos os alunos
+- Atualizar App.js com:
+	*const routerAluno = require("./routers/AlunoRouter")
+	*app.use("/api/alunos",routerAluno)
+
+digite: http://localhost:3000/api/alunos/
+
+- Abrir o navegador e testar o acesso a API, listando os alunos.
+
+
+
+	

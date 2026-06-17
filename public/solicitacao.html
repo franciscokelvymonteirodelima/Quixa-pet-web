@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Solicite a adoção de um animal pelo QuixaPet.">
+    <meta name="theme-color" content="#4a403d">
+    <title>Solicitar adoção — QuixaPet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#form-solicitacao">Ir para o formulário</a>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="logo" href="index.html">
+                <span class="logo__mark">Quixa</span><span class="logo__accent">Pet</span>
+                <span class="logo__icon" aria-hidden="true">🐾</span>
+            </a>
+            <nav class="site-nav" aria-label="Navegação">
+                <ul class="site-nav__list">
+                    <li><a href="index.html#catalogo">Catálogo</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <h1>Solicitar adoção</h1>
+        <p id="solicitacao-animal">Preencha o formulário e nossa equipe entrará em contato.</p>
+    </section>
+
+    <main class="page-content">
+        <form id="form-solicitacao" class="form-page">
+            <h2>Seus dados</h2>
+            <p class="form-page__lede">Todos os campos marcados são obrigatórios. Resposta em até 48 horas úteis.</p>
+
+            <input type="hidden" id="animal-id" name="animalId">
+            <input type="hidden" id="animal-nome" name="animalNome">
+
+            <div class="input-group">
+                <label for="nome">Nome completo</label>
+                <input type="text" id="nome" name="nome" required placeholder="Seu nome">
+            </div>
+
+            <div class="input-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" required placeholder="seu@email.com">
+            </div>
+
+            <div class="input-group">
+                <label for="telefone">Telefone / WhatsApp</label>
+                <input type="tel" id="telefone" name="telefone" required placeholder="(88) 99999-9999">
+            </div>
+
+            <div class="input-group">
+                <label for="mensagem">Por que deseja adotar?</label>
+                <textarea id="mensagem" name="mensagem" placeholder="Conte um pouco sobre você, sua casa e experiência com animais..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-login" id="btn-enviar">Enviar solicitação</button>
+            <p id="form-erro" class="login-error" role="alert"></p>
+        </form>
+
+        <div id="form-sucesso" class="form-page form-success" hidden>
+            <p class="form-success__icon" aria-hidden="true">✅</p>
+            <h2>Solicitação enviada!</h2>
+            <p>Nossa equipe analisará seu pedido e entrará em contato em breve.</p>
+            <a href="index.html#catalogo" class="btn-detalhes" style="max-width:240px;margin:var(--space-6) auto 0;display:block;text-align:center;">Voltar ao catálogo</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p class="site-footer__legal">© <time datetime="2026">2026</time> QuixaPet.</p>
+    </footer>
+
+    <script src="js/solicitacao.js"></script>
+</body>
+</html>

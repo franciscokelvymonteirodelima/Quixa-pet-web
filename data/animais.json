@@ -1,0 +1,73 @@
+[
+  {
+    "id": "1",
+    "nome": "Bolinha",
+    "especie": "Cão",
+    "raca": "SRD",
+    "idade": "2 anos",
+    "porte": "Médio",
+    "sexo": "Macho",
+    "imagem": "https://images.unsplash.com/photo-1543466835-00a7907e9de1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    "saude": {
+      "castrado": true,
+      "vacinado": true,
+      "vermifugado": true,
+      "condicoesEspeciais": "Nenhuma"
+    },
+    "temperamento": [
+      "Dócil",
+      "Brincalhão"
+    ],
+    "sociavelCom": {
+      "caes": true,
+      "gatos": false,
+      "criancas": true
+    },
+    "status": "disponível",
+    "dataCadastro": "2026-05-15T10:00:00.000Z",
+    "descricao": "Bolinha é um cão muito amigável que foi resgatado no Centro de Quixadá. Adora brincar com bolinhas."
+  },
+  {
+    "id": "2",
+    "nome": "Mingau",
+    "especie": "Gato",
+    "raca": "SRD",
+    "idade": "1 ano",
+    "porte": "Pequeno",
+    "sexo": "Macho",
+    "imagem": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    "saude": {
+      "castrado": true,
+      "vacinado": true,
+      "vermifugado": true,
+      "condicoesEspeciais": "Nenhuma"
+    },
+    "temperamento": [
+      "Calmo",
+      "Dorminhoco"
+    ],
+    "sociavelCom": {
+      "caes": false,
+      "gatos": true,
+      "criancas": true
+    },
+    "status": "disponível",
+    "dataCadastro": "2026-05-15T11:00:00.000Z",
+    "descricao": "Mingau é um gatinho tranquilo que adora um carinho e dormir em sofás."
+  },
+  {
+    "id": "1e29b5f7-ebc6-4e6d-b00e-e143c9157cec",
+    "nome": "peteco",
+    "especie": "Gato",
+    "raca": "SRD",
+    "idade": "6",
+    "porte": "Pequeno",
+    "imagem": "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=800&q=80",
+    "saude": {},
+    "temperamento": [],
+    "sociavelCom": {},
+    "status": "disponível",
+    "dataCadastro": "2026-06-09T22:37:59.636Z",
+    "descricao": ""
+  }
+]

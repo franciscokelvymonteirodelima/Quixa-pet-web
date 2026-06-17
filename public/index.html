@@ -1,56 +1,148 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QuixaPet - Adoção em Quixadá</title>
+    <meta name="description" content="QuixaPet conecta quem deseja adotar a animais resgatados em Quixadá e região. Conheça cães e gatos prontos para um novo lar.">
+    <meta name="theme-color" content="#4a403d">
+    <title>QuixaPet — Adoção responsável em Quixadá</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
 
-    <header class="navbar">
-        <div class="logo">QuixaPet 🐾</div>
-        <nav>
-            <a href="#">Quero Adotar</a>
-            <a href="#">ONGs Parceiras</a>
-            <a href="login.html">Login</a>
-        </nav>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="logo" href="index.html" aria-label="QuixaPet — página inicial">
+                <span class="logo__mark" aria-hidden="true">Quixa</span><span class="logo__accent">Pet</span>
+                <span class="logo__icon" aria-hidden="true">🐾</span>
+            </a>
+            <input type="checkbox" id="menu-principal" class="menu-checkbox visually-hidden">
+            <label for="menu-principal" class="menu-toggle">
+                <span class="visually-hidden">Abrir ou fechar menu</span>
+                <span class="menu-toggle__bar" aria-hidden="true"></span>
+                <span class="menu-toggle__bar" aria-hidden="true"></span>
+                <span class="menu-toggle__bar" aria-hidden="true"></span>
+            </label>
+            <nav class="site-nav" id="navegacao-principal" aria-label="Navegação principal">
+                <ul class="site-nav__list">
+                    <li><a href="#catalogo">Quero adotar</a></li>
+                    <li><a href="#ongs">ONGs parceiras</a></li>
+                    <li><a href="#como-adotar">Como adotar</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <section class="hero-banner">
-        <h1>A maior rede de adoção de Quixadá</h1>
-        <p>Mais de 50 animais esperando por um lar na Terra dos Monólitos.</p>
-        <div class="quick-filters">
-            <button>Cachorros</button>
-            <button>Gatos</button>
-        </div>
-    </section>
+    <main id="conteudo-principal">
+        <section class="hero-banner" aria-labelledby="hero-titulo">
+            <div class="hero-banner__content">
+                <p class="hero-banner__eyebrow">Terra dos Monólitos · adoção com responsabilidade</p>
+                <h1 id="hero-titulo">A maior rede de adoção de Quixadá</h1>
+                <p class="hero-banner__lede" id="hero-lede">Animais aguardando um lar seguro, com triagem e acompanhamento das nossas ONGs parceiras.</p>
+                <div class="quick-filters" role="group" aria-label="Filtrar por espécie">
+                    <button type="button" class="quick-filters__btn active" data-filter="todos">Ver todos</button>
+                    <button type="button" class="quick-filters__btn" data-filter="cachorros">Cachorros</button>
+                    <button type="button" class="quick-filters__btn" data-filter="gatos">Gatos</button>
+                </div>
+            </div>
+        </section>
 
-    <section class="pet-gallery">
-        <h2>Encontre seu novo amigo</h2>
-        <div class="grid-container">
-            
-            <div class="pet-card">
-                <div class="badge">Novo</div>
-                <img src="assets/dog-exemplo.jpg" alt="Foto do Pet">
-                <div class="pet-info">
-                    <h3>Bolinha</h3>
-                    <span>Centro, Quixadá</span>
-                    <button class="btn-detalhes">Ver Detalhes</button>
+        <section class="stats-strip" aria-label="Indicadores do projeto">
+            <div class="stats-strip__inner">
+                <div class="stat-card">
+                    <span class="stat-card__value" id="stat-disponiveis">—</span>
+                    <span class="stat-card__label">Disponíveis para adoção</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-card__value" id="stat-adotados">—</span>
+                    <span class="stat-card__label">Já encontraram lar</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-card__value">100%</span>
+                    <span class="stat-card__label">Adoção com contrato</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="catalogo" class="pet-gallery" aria-labelledby="catalogo-titulo">
+            <header class="section-header">
+                <h2 id="catalogo-titulo">Encontre seu novo amigo</h2>
+                <p class="section-header__subtitle">Perfis atualizados pela equipe. Clique em ver detalhes para saber idade, vacinas e temperamento.</p>
+            </header>
+
+            <div class="catalog-toolbar">
+                <div class="catalog-search">
+                    <span class="catalog-search__icon" aria-hidden="true">🔍</span>
+                    <input type="search" id="catalog-search" placeholder="Buscar por nome ou raça..." aria-label="Buscar animal">
                 </div>
             </div>
 
-            <div class="pet-card">
-                <img src="assets/cat-exemplo.jpg" alt="Foto do Pet">
-                <div class="pet-info">
-                    <h3>Mingau</h3>
-                    <span>Cedro, Quixadá</span>
-                    <button class="btn-detalhes">Ver Detalhes</button>
+            <div class="grid-container" id="grid-animais" aria-live="polite">
+                <div class="loading-grid" id="loading-grid">
+                    <div class="skeleton-card"><div class="skeleton-card__media"></div><div class="skeleton-card__body"><div class="skeleton-line"></div><div class="skeleton-line skeleton-line--short"></div><div class="skeleton-line skeleton-line--btn"></div></div></div>
+                    <div class="skeleton-card"><div class="skeleton-card__media"></div><div class="skeleton-card__body"><div class="skeleton-line"></div><div class="skeleton-line skeleton-line--short"></div><div class="skeleton-line skeleton-line--btn"></div></div></div>
+                    <div class="skeleton-card"><div class="skeleton-card__media"></div><div class="skeleton-card__body"><div class="skeleton-line"></div><div class="skeleton-line skeleton-line--short"></div><div class="skeleton-line skeleton-line--btn"></div></div></div>
                 </div>
             </div>
+        </section>
 
+        <section id="como-adotar" class="cta-panel" aria-labelledby="como-titulo">
+            <div class="cta-panel__inner">
+                <div class="cta-panel__text">
+                    <h2 id="como-titulo">Como funciona a adoção</h2>
+                    <p>Escolha um animal no catálogo, preencha o formulário de interesse e nossa equipe entrará em contato em até 48 horas para orientar os próximos passos.</p>
+                </div>
+                <a class="btn-secondary" href="#catalogo">Ver animais disponíveis</a>
+            </div>
+        </section>
+
+        <section id="ongs" class="cta-panel" aria-labelledby="ongs-titulo">
+            <div class="cta-panel__inner">
+                <div class="cta-panel__text">
+                    <h2 id="ongs-titulo">ONGs parceiras</h2>
+                    <p>Trabalhamos com protetores independentes e associações locais. Cada animal passa por avaliação veterinária antes de ser publicado.</p>
+                </div>
+                <a class="btn-secondary" href="mailto:contato@quixapet.org">Entrar em contato</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__grid">
+            <div class="site-footer__brand">
+                <p class="site-footer__logo">QuixaPet</p>
+                <p class="site-footer__tagline">Adoção consciente no sertão central.</p>
+            </div>
+            <div>
+                <p class="site-footer__heading">Institucional</p>
+                <ul class="site-footer__links">
+                    <li><a href="#catalogo">Catálogo</a></li>
+                    <li><a href="#como-adotar">Como adotar</a></li>
+                    <li><a href="#ongs">Parcerias</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="site-footer__heading">Contato</p>
+                <p class="site-footer__note">Quixadá — CE</p>
+                <p class="site-footer__note"><a href="mailto:contato@quixapet.org">contato@quixapet.org</a></p>
+            </div>
         </div>
-    </section>
+        <p class="site-footer__legal">© <time datetime="2026">2026</time> QuixaPet. Todos os direitos reservados.</p>
+    </footer>
+
+    <div class="modal-overlay" id="modal-detalhe" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+        <div class="modal">
+            <header class="modal__header">
+                <h2 class="modal__title" id="modal-titulo"></h2>
+                <button type="button" class="modal__close" id="modal-fechar" aria-label="Fechar">&times;</button>
+            </header>
+            <div class="modal__body" id="modal-conteudo"></div>
+        </div>
+    </div>
 
     <script src="js/script.js"></script>
 </body>
