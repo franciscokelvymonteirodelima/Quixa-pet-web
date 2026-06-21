@@ -30,6 +30,7 @@
             <nav class="site-nav" id="navegacao-principal" aria-label="Navegação principal">
                 <ul class="site-nav__list">
                     <li><a href="#catalogo">Quero adotar</a></li>
+                    <li><a href="perfil.html">Meu perfil</a></li>
                     <li><a href="#ongs">ONGs parceiras</a></li>
                     <li><a href="#como-adotar">Como adotar</a></li>
                 </ul>
@@ -78,6 +79,21 @@
                 <div class="catalog-search">
                     <span class="catalog-search__icon" aria-hidden="true">🔍</span>
                     <input type="search" id="catalog-search" placeholder="Buscar por nome ou raça..." aria-label="Buscar animal">
+                </div>
+                <div class="catalog-filters" aria-label="Filtros do catálogo">
+                    <select id="catalog-filter-porte" aria-label="Filtrar por porte">
+                        <option value="todos">Porte: todos</option>
+                        <option value="Pequeno">Pequeno</option>
+                        <option value="Médio">Médio</option>
+                        <option value="Grande">Grande</option>
+                    </select>
+                    <select id="catalog-filter-status" aria-label="Filtrar por status">
+                        <option value="todos">Status: todos</option>
+                        <option value="disponível">Disponível</option>
+                        <option value="em análise">Em análise</option>
+                        <option value="adotado">Adotado</option>
+                    </select>
+                    <button type="button" class="btn-outline" id="catalog-show-favorites">Meus favoritos</button>
                 </div>
             </div>
 

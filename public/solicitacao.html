@@ -23,6 +23,7 @@
             <nav class="site-nav" aria-label="Navegação">
                 <ul class="site-nav__list">
                     <li><a href="index.html#catalogo">Catálogo</a></li>
+                    <li><a href="perfil.html">Meu perfil</a></li>
                 </ul>
             </nav>
         </div>
@@ -68,8 +69,11 @@
         <div id="form-sucesso" class="form-page form-success" hidden>
             <p class="form-success__icon" aria-hidden="true">✅</p>
             <h2>Solicitação enviada!</h2>
-            <p>Nossa equipe analisará seu pedido e entrará em contato em breve.</p>
-            <a href="index.html#catalogo" class="btn-detalhes" style="max-width:240px;margin:var(--space-6) auto 0;display:block;text-align:center;">Voltar ao catálogo</a>
+            <p id="sucesso-texto">Nossa equipe analisará seu pedido e entrará em contato em breve.</p>
+            <div class="form-success__actions">
+                <a href="index.html#catalogo" class="btn-detalhes" id="btn-voltar-catalogo">Voltar ao catálogo</a>
+                <a href="perfil.html" class="btn-outline" id="btn-ver-perfil">Ver minha solicitação</a>
+            </div>
         </div>
     </main>
 

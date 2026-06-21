@@ -1400,6 +1400,91 @@ a {
     pointer-events: none;
 }
 
+.catalog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+}
+
+.catalog-filters select,
+.catalog-filters button {
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    color: var(--color-dark);
+    font: inherit;
+    padding: var(--space-3) var(--space-4);
+}
+
+.catalog-filters button {
+    cursor: pointer;
+}
+
+.catalog-filters button.is-active {
+    background: var(--color-orange);
+    color: #fff;
+    border-color: var(--color-orange);
+}
+
+.btn-favorite-card {
+    appearance: none;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-dark);
+    padding: var(--space-3) var(--space-4);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.btn-favorite-card.is-active {
+    background: rgba(234, 128, 76, 0.12);
+    border-color: var(--color-orange);
+    color: var(--color-orange);
+}
+
+.similar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+}
+
+.similar-card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--color-white);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-4);
+    text-align: center;
+}
+
+.similar-card img {
+    width: 100%;
+    border-radius: var(--radius-md);
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    margin-bottom: var(--space-3);
+}
+
+.similar-card h4 {
+    margin: 0 0 var(--space-2);
+    font-size: 1rem;
+}
+
+.similar-card p {
+    margin: 0 0 var(--space-3);
+    color: var(--color-muted);
+    font-size: 0.95rem;
+}
+
+.similar-card .btn-outline {
+    width: 100%;
+}
+
 .loading-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
@@ -1722,16 +1807,101 @@ a {
     margin-bottom: var(--space-4);
 }
 
-.breadcrumb {
-    max-width: var(--max-content);
-    margin: 0 auto;
-    padding: var(--space-4) clamp(var(--space-4), 5vw, var(--space-10)) 0;
-    font-size: 0.9rem;
+.form-success__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
 }
 
-.breadcrumb a {
+.profile-panel {
+    max-width: var(--max-content);
+    margin: 0 auto var(--space-8);
+    padding: 0 var(--space-4);
+}
+
+.profile-panel__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-4);
+}
+
+.profile-card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background: var(--color-cream);
+    padding: var(--space-6);
+}
+
+.profile-card__label {
+    font-size: 0.85rem;
     color: var(--color-muted);
-    text-decoration: none;
+    margin-bottom: var(--space-2);
+}
+
+.profile-card__value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: var(--space-4);
+}
+
+.profile-actions {
+    max-width: var(--max-content);
+    margin: 0 auto var(--space-8);
+    padding: 0 var(--space-4);
+}
+
+.form-page--compact {
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.profile-table-section {
+    max-width: var(--max-content);
+    margin: 0 auto var(--space-12);
+    padding: 0 var(--space-4);
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.profile-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-white);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.profile-table th,
+.profile-table td {
+    padding: var(--space-4);
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+}
+
+.profile-table th {
+    background: var(--color-cream);
+    font-weight: 700;
+}
+
+.profile-table tr:last-child td {
+    border-bottom: none;
+}
+
+.profile-table a.btn-outline {
+    white-space: nowrap;
+}
+
+.profile-table-section .empty-state {
+    padding: var(--space-8);
+    text-align: center;
+}
+
 }
 
 .breadcrumb a:hover {

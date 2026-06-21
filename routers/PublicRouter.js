@@ -3,6 +3,16 @@ const router = express.Router();
 const crypto = require('crypto');
 const AnimalRepository = require('../repositories');
 const SolicitacaoRepository = require('../repositories/FirebaseSolicitacaoRepository');
+const { getSession } = require('../src/sessionStore');
+
+function requireUserAuth(req, res, next) {
+  const session = getSession(req, 'userToken');
+  if (!session || session.type !== 'user') {
+    return res.status(401).json({ error: 'Não autorizado' });
+  }
+  req.userSession = session;
+  next();
+}
 
 router.get('/animais', async (req, res) => {
   try {
@@ -52,22 +62,55 @@ router.get('/stats', async (req, res) => {
   }
 });
 
-router.post('/solicitacoes', async (req, res) => {
+router.get('/solicitacoes', async (req, res) => {
   try {
-    const { nome, email, telefone, mensagem, animalId, animalNome } = req.body;
+    const { email } = req.query;
+    const solicitacoes = await SolicitacaoRepository.listarTodas();
+    const resultados = email
+      ? solicitacoes.filter(s => (s.email || '').toLowerCase() === String(email).toLowerCase())
+      : solicitacoes;
 
-    if (!nome || !email || !telefone || !animalId) {
-      return res.status(400).json({ error: 'Nome, e-mail, telefone e animal são obrigatórios' });
+    res.json(resultados);
+  } catch (error) {
+    console.error('Erro ao listar solicitações públicas:', error);
+    res.status(500).json({ error: 'Erro interno no servidor' });
+  }
+});
+
+router.post('/solicitacoes', requireUserAuth, async (req, res) => {
+  try {
+    const { nome, telefone, mensagem, animalId, animalNome } = req.body;
+    const userSession = req.userSession;
+
+    if (!nome || !telefone || !animalId) {
+      return res.status(400).json({ error: 'Nome, telefone e animal são obrigatórios' });
+    }
+
+    const animal = await AnimalRepository.encontrarAnimalPorId(animalId);
+    if (!animal || animal.status !== 'disponível') {
+      return res.status(400).json({ error: 'O animal não está disponível para adoção no momento' });
+    }
+
+    const solicitacoesExistentes = await SolicitacaoRepository.listarTodas();
+    const solicitacaoDuplicada = solicitacoesExistentes.find(s =>
+      s.userId === userSession.userId &&
+      s.animalId === animalId &&
+      ['pendente', 'aprovada'].includes((s.status || '').toLowerCase())
+    );
+
+    if (solicitacaoDuplicada) {
+      return res.status(409).json({ error: 'Você já fez uma solicitação para este animal. Aguarde a resposta antes de enviar outra.' });
     }
 
     const solicitacao = {
       id: crypto.randomUUID(),
-      nome,
-      email,
-      telefone,
+      nome: String(nome).trim(),
+      email: userSession.email,
+      telefone: String(telefone).trim(),
       mensagem: mensagem || '',
       animalId,
-      animalNome: animalNome || '',
+      animalNome: animalNome || animal.nome || '',
+      userId: userSession.userId,
       status: 'pendente',
       dataCriacao: new Date().toISOString()
     };

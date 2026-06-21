@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Perfil do usuário do QuixaPet. Veja suas solicitações de adoção e atualize seu e-mail de contato.">
+    <meta name="theme-color" content="#4a403d">
+    <title>Meu perfil — QuixaPet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#conteudo-perfil">Ir para o conteúdo principal</a>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="logo" href="index.html" aria-label="QuixaPet — página inicial">
+                <span class="logo__mark">Quixa</span><span class="logo__accent">Pet</span>
+                <span class="logo__icon" aria-hidden="true">🐾</span>
+            </a>
+            <nav class="site-nav" aria-label="Navegação">
+                <ul class="site-nav__list">
+                    <li><a href="index.html#catalogo">Quero adotar</a></li>
+                    <li><a href="perfil.html">Meu perfil</a></li>
+                    <li><a href="index.html#como-adotar">Como adotar</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="conteudo-perfil" class="page-content">
+        <section class="page-hero">
+            <h1>Meu perfil</h1>
+            <p id="perfil-subtitulo">Gerencie suas solicitações de adoção e acompanhe o status do seu pedido.</p>
+        </section>
+
+        <section class="profile-panel">
+            <div class="profile-panel__grid">
+                <div class="profile-card" aria-labelledby="perfil-email-label">
+                    <p class="profile-card__label" id="perfil-email-label">E-mail de contato</p>
+                    <p id="perfil-email" class="profile-card__value">Carregando…</p>
+                    <button type="button" class="btn-outline" id="btn-alterar-email">Alterar e-mail</button>
+                </div>
+                <div class="profile-card" aria-labelledby="perfil-status-label">
+                    <p class="profile-card__label" id="perfil-status-label">Solicitações encontradas</p>
+                    <p id="perfil-total" class="profile-card__value">—</p>
+                    <button type="button" class="btn-outline" id="btn-atualizar-solicitacoes">Atualizar</button>
+                </div>
+                <div class="profile-card" aria-labelledby="perfil-favoritos-label">
+                    <p class="profile-card__label" id="perfil-favoritos-label">Favoritos salvos</p>
+                    <p id="perfil-favoritos" class="profile-card__value">—</p>
+                    <button type="button" class="btn-outline" id="btn-ver-favoritos">Ver favoritos</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="profile-actions" id="profile-actions-section">
+            <form id="form-email" class="form-page form-page--compact" hidden>
+                <h2>Atualizar e-mail de perfil</h2>
+                <div class="input-group">
+                    <label for="perfil-input-email">E-mail</label>
+                    <input type="email" id="perfil-input-email" name="perfilEmail" required placeholder="seu@email.com">
+                </div>
+                <button type="submit" class="btn-login">Salvar e-mail</button>
+                <button type="button" class="btn-outline" id="btn-cancelar-email">Cancelar</button>
+            </form>
+            <div class="profile-logout">
+                <button type="button" class="btn-outline" id="btn-logout">Sair</button>
+            </div>
+        </section>
+
+        <section class="profile-table-section">
+            <h2>Minhas solicitações</h2>
+            <div id="perfil-mensagem" class="empty-state" hidden>
+                <p class="empty-state__icon" aria-hidden="true">📬</p>
+                <h3 id="perfil-mensagem-titulo">Nenhuma solicitação encontrada</h3>
+                <p id="perfil-mensagem-texto">Use o formulário acima para registrar seu e-mail e acompanhar as solicitações feitas.</p>
+            </div>
+            <div class="table-responsive">
+                <table class="profile-table" id="perfil-tabela" hidden>
+                    <thead>
+                        <tr>
+                            <th>Animal</th>
+                            <th>Status</th>
+                            <th>Contato</th>
+                            <th>Data</th>
+                            <th>Detalhes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="perfil-tabela-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="site-footer__legal">© <time datetime="2026">2026</time> QuixaPet. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="js/perfil.js"></script>
+</body>
+</html>

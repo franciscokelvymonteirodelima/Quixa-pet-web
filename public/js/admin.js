@@ -183,31 +183,30 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function getFormData() {
-    return {
-      nome: document.getElementById('add-nome').value.trim(),
-      especie: document.getElementById('add-especie').value,
-      raca: document.getElementById('add-raca').value.trim() || 'SRD',
-      idade: document.getElementById('add-idade').value.trim(),
-      sexo: document.getElementById('add-sexo').value,
-      porte: document.getElementById('add-porte').value,
-      status: document.getElementById('add-status').value,
-      imagem: document.getElementById('add-imagem').value.trim(),
-      descricao: document.getElementById('add-descricao').value.trim(),
-      temperamento: document.getElementById('add-temperamento').value
-        .split(',')
-        .map(item => item.trim())
-        .filter(Boolean),
-      sociavelCom: {
-        caes: document.getElementById('add-sociavel-caes').checked,
-        gatos: document.getElementById('add-sociavel-gatos').checked,
-        criancas: document.getElementById('add-sociavel-criancas').checked
-      },
-      saude: {
-        castrado: document.getElementById('add-castrado').checked,
-        vacinado: document.getElementById('add-vacinado').checked,
-        vermifugado: document.getElementById('add-vermifugado').checked
-      }
-    };
+    const formData = new FormData();
+    formData.append('nome', document.getElementById('add-nome').value.trim());
+    formData.append('especie', document.getElementById('add-especie').value);
+    formData.append('raca', document.getElementById('add-raca').value.trim() || 'SRD');
+    formData.append('idade', document.getElementById('add-idade').value.trim());
+    formData.append('sexo', document.getElementById('add-sexo').value);
+    formData.append('porte', document.getElementById('add-porte').value);
+    formData.append('status', document.getElementById('add-status').value);
+    formData.append('imagem', document.getElementById('add-imagem').value.trim());
+    formData.append('descricao', document.getElementById('add-descricao').value.trim());
+    formData.append('temperamento', document.getElementById('add-temperamento').value);
+    formData.append('castrado', document.getElementById('add-castrado').checked);
+    formData.append('vacinado', document.getElementById('add-vacinado').checked);
+    formData.append('vermifugado', document.getElementById('add-vermifugado').checked);
+    formData.append('sociavelCaes', document.getElementById('add-sociavel-caes').checked);
+    formData.append('sociavelGatos', document.getElementById('add-sociavel-gatos').checked);
+    formData.append('sociavelCriancas', document.getElementById('add-sociavel-criancas').checked);
+
+    const uploadFile = document.getElementById('add-imagem-upload').files[0];
+    if (uploadFile) {
+      formData.append('imagemUpload', uploadFile);
+    }
+
+    return formData;
   }
 
   function preencherForm(animal) {
@@ -239,6 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function limparEdicao() {
     editIdInput.value = '';
     formAnimal.reset();
+    document.getElementById('add-imagem-upload').value = '';
     formTitulo.textContent = 'Adicionar novo animal';
     btnSalvar.textContent = 'Cadastrar';
     btnCancelar.hidden = true;
@@ -259,8 +259,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const method = editId ? 'PUT' : 'POST';
       const res = await fetch(url, {
         method,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(dados)
+        body: dados
       });
 
       if (!res.ok) throw new Error('Falha ao salvar');
@@ -271,6 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
       toast('Erro ao salvar animal.', 'error');
     }
   });
+
 
   btnCancelar.addEventListener('click', limparEdicao);
 

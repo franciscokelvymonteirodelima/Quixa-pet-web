@@ -4,6 +4,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const gridContainer = document.getElementById('grid-animais');
   const filterBtns = document.querySelectorAll('.quick-filters__btn');
   const searchInput = document.getElementById('catalog-search');
+  const filterPorte = document.getElementById('catalog-filter-porte');
+  const filterStatus = document.getElementById('catalog-filter-status');
+  const showFavoritesBtn = document.getElementById('catalog-show-favorites');
   const modal = document.getElementById('modal-detalhe');
   const modalTitulo = document.getElementById('modal-titulo');
   const modalConteudo = document.getElementById('modal-conteudo');
@@ -11,6 +14,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let allAnimais = [];
   let filtroAtual = 'todos';
+  let filtroPorte = 'todos';
+  let filtroStatus = 'todos';
+  let favoritosAtivos = false;
+  let favoritos = new Set(JSON.parse(localStorage.getItem('quixapetFavoritos') || '[]'));
 
   function escapeHtml(text) {
     const div = document.createElement('div');
@@ -36,6 +43,21 @@ document.addEventListener('DOMContentLoaded', () => {
     return animais;
   }
 
+  function filtrarPorPorte(animais, porte) {
+    if (porte === 'todos') return animais;
+    return animais.filter(a => (a.porte || '').toLowerCase() === porte.toLowerCase());
+  }
+
+  function filtrarPorStatus(animais, status) {
+    if (status === 'todos') return animais;
+    return animais.filter(a => (a.status || '').toLowerCase() === status.toLowerCase());
+  }
+
+  function filtrarPorFavoritos(animais) {
+    if (!favoritosAtivos) return animais;
+    return animais.filter(a => favoritos.has(String(a.id)));
+  }
+
   function filtrarPorBusca(animais, termo) {
     if (!termo) return animais;
     const q = termo.toLowerCase();
@@ -48,7 +70,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function aplicarFiltros() {
     let resultado = filtrarPorEspecie(allAnimais, filtroAtual);
+    resultado = filtrarPorPorte(resultado, filtroPorte.value);
+    resultado = filtrarPorStatus(resultado, filterStatus.value);
     resultado = filtrarPorBusca(resultado, searchInput.value.trim());
+    resultado = filtrarPorFavoritos(resultado);
     renderAnimais(resultado);
   }
 
@@ -70,6 +95,29 @@ document.addEventListener('DOMContentLoaded', () => {
     if (animal.saude?.castrado) tags.push('Castrado');
     if (animal.saude?.vacinado) tags.push('Vacinado');
     return tags.map(t => `<li>${escapeHtml(t)}</li>`).join('');
+  }
+
+  function criarBotaoFavorito(animal) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `btn-favorite ${favoritos.has(String(animal.id)) ? 'is-active' : ''}`;
+    btn.setAttribute('aria-label', favoritos.has(String(animal.id)) ? 'Remover dos favoritos' : 'Adicionar aos favoritos');
+    btn.textContent = favoritos.has(String(animal.id)) ? '♥ Favorito' : '♡ Favoritar';
+    btn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const animalId = String(animal.id);
+      if (favoritos.has(animalId)) {
+        favoritos.delete(animalId);
+      } else {
+        favoritos.add(animalId);
+      }
+      localStorage.setItem('quixapetFavoritos', JSON.stringify([...favoritos]));
+      aplicarFiltros();
+      btn.classList.toggle('is-active');
+      btn.textContent = favoritos.has(animalId) ? '♥ Favorito' : '♡ Favoritar';
+      btn.setAttribute('aria-label', favoritos.has(animalId) ? 'Remover dos favoritos' : 'Adicionar aos favoritos');
+    });
+    return btn;
   }
 
   function abrirModal(animal) {
@@ -133,11 +181,34 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="pet-card__actions">
             <button type="button" class="btn-detalhes btn-ver-detalhes">Ver detalhes</button>
             <a href="solicitacao.html?animalId=${encodeURIComponent(animal.id)}" class="btn-outline">Quero adotar</a>
+            <button type="button" class="btn-favorite-card" aria-label="Adicionar aos favoritos">${favoritos.has(String(animal.id)) ? '♥ Favorito' : '♡ Favoritar'}</button>
           </div>
         </div>
-      `;
+      </article>`;
 
-      article.querySelector('.btn-ver-detalhes').addEventListener('click', () => abrirModal(animal));
+      const detalhar = article.querySelector('.btn-ver-detalhes');
+      const favoritoBtn = article.querySelector('.btn-favorite-card');
+      if (detalhar) {
+        detalhar.addEventListener('click', () => abrirModal(animal));
+      }
+      if (favoritoBtn) {
+        favoritoBtn.addEventListener('click', (event) => {
+          event.stopPropagation();
+          const animalId = String(animal.id);
+          if (favoritos.has(animalId)) {
+            favoritos.delete(animalId);
+          } else {
+            favoritos.add(animalId);
+          }
+          localStorage.setItem('quixapetFavoritos', JSON.stringify([...favoritos]));
+          favoritoBtn.textContent = favoritos.has(animalId) ? '♥ Favorito' : '♡ Favoritar';
+          favoritoBtn.setAttribute('aria-label', favoritos.has(animalId) ? 'Remover dos favoritos' : 'Adicionar aos favoritos');
+          favoritoBtn.classList.toggle('is-active', favoritos.has(animalId));
+          aplicarFiltros();
+        });
+        favoritoBtn.classList.toggle('is-active', favoritos.has(String(animal.id)));
+      }
+
       gridContainer.appendChild(article);
     });
   }
@@ -191,6 +262,20 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   searchInput.addEventListener('input', aplicarFiltros);
+  filterPorte.addEventListener('change', () => {
+    filtroPorte = filterPorte.value;
+    aplicarFiltros();
+  });
+  filterStatus.addEventListener('change', () => {
+    filtroStatus = filterStatus.value;
+    aplicarFiltros();
+  });
+  showFavoritesBtn.addEventListener('click', () => {
+    favoritosAtivos = !favoritosAtivos;
+    showFavoritesBtn.textContent = favoritosAtivos ? 'Ver todos' : 'Meus favoritos';
+    showFavoritesBtn.classList.toggle('is-active', favoritosAtivos);
+    aplicarFiltros();
+  });
 
   modalFechar.addEventListener('click', fecharModal);
   modal.addEventListener('click', (e) => {

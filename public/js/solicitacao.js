@@ -3,12 +3,35 @@ document.addEventListener('DOMContentLoaded', async () => {
   const animalId = params.get('animalId');
   const form = document.getElementById('form-solicitacao');
   const sucesso = document.getElementById('form-sucesso');
+  const sucessoTexto = document.getElementById('sucesso-texto');
   const erro = document.getElementById('form-erro');
   const btnEnviar = document.getElementById('btn-enviar');
   const animalLabel = document.getElementById('solicitacao-animal');
 
   const idInput = document.getElementById('animal-id');
   const nomeInput = document.getElementById('animal-nome');
+  const emailInput = document.getElementById('email');
+
+  async function fetchUser() {
+    try {
+      const res = await fetch('/api/usuarios/me');
+      if (!res.ok) {
+        throw new Error('Não autenticado');
+      }
+      return await res.json();
+    } catch (err) {
+      const returnTo = `solicitacao.html?animalId=${encodeURIComponent(animalId || '')}`;
+      window.location.href = `usuario.html?returnTo=${encodeURIComponent(returnTo)}`;
+      return null;
+    }
+  }
+
+  const user = await fetchUser();
+  if (!user) return;
+
+  emailInput.value = user.email;
+  emailInput.disabled = true;
+  nomeInput.value = user.nome || '';
 
   if (!animalId) {
     animalLabel.textContent = 'Selecione um animal no catálogo antes de solicitar.';
@@ -30,6 +53,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   } catch (e) {
     console.error(e);
+    animalLabel.textContent = 'Não foi possível verificar o animal. Tente novamente mais tarde.';
+    btnEnviar.disabled = true;
   }
 
   form.addEventListener('submit', async (e) => {
@@ -40,7 +65,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const payload = {
       nome: document.getElementById('nome').value.trim(),
-      email: document.getElementById('email').value.trim(),
       telefone: document.getElementById('telefone').value.trim(),
       mensagem: document.getElementById('mensagem').value.trim(),
       animalId: idInput.value,
@@ -56,11 +80,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || 'Erro ao enviar');
+        throw new Error(data.error || 'Erro ao enviar a solicitação');
       }
 
+      localStorage.setItem('quixapetUserEmail', emailInput.value.trim());
       form.hidden = true;
       sucesso.hidden = false;
+      sucessoTexto.textContent = `Solicitação para ${payload.animalNome} enviada com sucesso. Você pode acompanhar o status em Meu perfil.`;
     } catch (err) {
       erro.textContent = err.message || 'Não foi possível enviar. Tente novamente.';
       erro.classList.add('is-visible');

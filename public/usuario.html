@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Acesse seu perfil QuixaPet. Faça login ou cadastre-se para acompanhar suas solicitações de adoção.">
+    <meta name="theme-color" content="#4a403d">
+    <title>Entrar ou cadastrar — QuixaPet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#auth-content">Ir para o formulário</a>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="logo" href="index.html" aria-label="QuixaPet — página inicial">
+                <span class="logo__mark">Quixa</span><span class="logo__accent">Pet</span>
+                <span class="logo__icon" aria-hidden="true">🐾</span>
+            </a>
+            <nav class="site-nav" aria-label="Navegação">
+                <ul class="site-nav__list">
+                    <li><a href="index.html#catalogo">Quero adotar</a></li>
+                    <li id="nav-meu-perfil" hidden><a href="perfil.html">Meu perfil</a></li>
+                    <li><a href="index.html#como-adotar">Como adotar</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="auth-content" class="page-content">
+        <section class="page-hero">
+            <h1>Entrar ou cadastrar</h1>
+            <p>Use sua conta para acompanhar solicitações de adoção e acessar seu perfil.</p>
+        </section>
+
+        <div id="auth-state" class="auth-state" hidden>
+            Você já está conectado. <a href="perfil.html">Ir para Meu perfil</a>.
+        </div>
+
+        <section class="auth-tabs" aria-label="Entrar ou cadastrar">
+            <div class="auth-tabs__nav">
+                <button type="button" class="auth-tab-button is-active" data-tab="login">Entrar</button>
+                <button type="button" class="auth-tab-button" data-tab="register">Cadastrar</button>
+            </div>
+
+            <div class="auth-tabs__panels">
+                <div class="auth-panel is-active" id="panel-login">
+                    <form id="form-login-user" class="form-page form-page--compact">
+                        <h2>Login</h2>
+                        <div class="input-group">
+                            <label for="login-email">E-mail</label>
+                            <input type="email" id="login-email" name="email" required placeholder="seu@email.com">
+                        </div>
+                        <div class="input-group">
+                            <label for="login-password">Senha</label>
+                            <input type="password" id="login-password" name="password" required placeholder="Senha segura">
+                        </div>
+                        <button type="submit" class="btn-login">Entrar</button>
+                        <p id="login-error" class="login-error" role="alert"></p>
+                    </form>
+                </div>
+
+                <div class="auth-panel" id="panel-register">
+                    <form id="form-register-user" class="form-page form-page--compact">
+                        <h2>Cadastrar</h2>
+                        <div class="input-group">
+                            <label for="register-name">Nome completo</label>
+                            <input type="text" id="register-name" name="nome" required placeholder="Seu nome">
+                        </div>
+                        <div class="input-group">
+                            <label for="register-email">E-mail</label>
+                            <input type="email" id="register-email" name="email" required placeholder="seu@email.com">
+                        </div>
+                        <div class="input-group">
+                            <label for="register-password">Senha</label>
+                            <input type="password" id="register-password" name="password" required placeholder="Senha segura">
+                        </div>
+                        <button type="submit" class="btn-login">Cadastrar</button>
+                        <p id="register-error" class="login-error" role="alert"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="site-footer__legal">© <time datetime="2026">2026</time> QuixaPet. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="js/usuario.js"></script>
+</body>
+</html>
