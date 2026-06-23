@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function aplicarFiltros() {
     let resultado = filtrarPorEspecie(allAnimais, filtroAtual);
-    resultado = filtrarPorPorte(resultado, filtroPorte.value);
+    resultado = filtrarPorPorte(resultado, filterPorte.value);
     resultado = filtrarPorStatus(resultado, filterStatus.value);
     resultado = filtrarPorBusca(resultado, searchInput.value.trim());
     resultado = filtrarPorFavoritos(resultado);
